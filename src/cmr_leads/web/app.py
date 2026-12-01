@@ -25,6 +25,7 @@ from cmr_leads.db.session import get_or_create_workspace, make_engine, make_sess
 from cmr_leads.domain.enums import Channel, EnrichmentState, LeadStatus, Priority, SourceType
 from cmr_leads.domain.schemas import RawProfile, SourceRecord
 from cmr_leads.exports.exporter import export_csv, export_xlsx
+from cmr_leads.localtime import to_ar
 from cmr_leads.messaging.generator import MAX_WORDS, generate_message, template_label
 from cmr_leads.pipeline.dedup import find_possible_duplicates
 from cmr_leads.pipeline.ingest import ingest
@@ -299,6 +300,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         search_links=_search_links,
         google_data=_google_data,
         date=lambda d: d.strftime("%d/%m/%Y") if d else "",
+        date_ar=lambda d: to_ar(d).strftime("%d/%m/%Y %H:%M") if d else "",
         pct=lambda v: "—" if v is None else f"{v * 100:.0f}%",
     )
 

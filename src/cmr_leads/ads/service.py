@@ -21,6 +21,7 @@ from cmr_leads.ads.sync import (
 )
 from cmr_leads.db.models import AdAccount, AdChecklistItem, AdPeriodMetric, AdReport
 from cmr_leads.instagram.sync import BudgetExceeded, daily_budget_guard
+from cmr_leads.localtime import today_ar
 from cmr_leads.pipeline.budget import DailyBudget
 from cmr_leads.settings import Settings
 
@@ -178,7 +179,7 @@ def _run_ads_sync(
     today: date | None,
     client: AdsClient | None,
 ) -> str:
-    today = today or date.today()
+    today = today or today_ar()
     client = client or build_client(session, workspace_id, settings)
     try:
         result: AdsSyncResult = sync_ads(
