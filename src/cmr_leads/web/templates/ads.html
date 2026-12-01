@@ -20,7 +20,7 @@
   · {{ AD_ACCOUNT_STATUS.get(account.account_status, "Estado s/d") }}
   {% if account.spend_cap_left is not none %} · Le quedan {{ account.spend_cap_left|money }} del límite de gasto{% endif %}
   {% if account.funding_display %} · Pago: {{ account.funding_display }}{% endif %}
-  {% if account.last_synced_at %} · Actualizado {{ account.last_synced_at|date }}{% endif %}
+  {% if account.last_synced_at %} · Actualizado {{ account.last_synced_at|date_ar }}{% endif %}
   {% if sync_hours %} · Se actualiza solo cada {{ sync_hours }} h con la app abierta{% endif %}
 </p>
 {% if account.last_sync_error %}<div class="notice">La última actualización falló: {{ account.last_sync_error }}</div>{% endif %}

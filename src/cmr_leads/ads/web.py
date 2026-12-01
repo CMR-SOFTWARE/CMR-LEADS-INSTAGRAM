@@ -39,6 +39,7 @@ from cmr_leads.advice import get_advice, request_advice
 from cmr_leads.db.models import AdAlert, AdChecklistItem, AdReport, utcnow
 from cmr_leads.instagram.promote import ideas_facts, ideas_for
 from cmr_leads.instagram.sync import BudgetExceeded
+from cmr_leads.localtime import today_ar
 from cmr_leads.messaging.ai_writer import AiWriterError
 from cmr_leads.settings import Settings
 from cmr_leads.web.charts import compare, metric
@@ -277,7 +278,7 @@ def register_ads_routes(
         nivel: str = "campanas",
         campana: str = "",
     ):
-        today = date.today()
+        today = today_ar()
         # "Todas" llega vacío; cualquier otra cosa que no sea un número también es "todas".
         campana = int(campana) if campana.isdigit() else None
         periodo, since, until = resolve_period(periodo, desde, hasta, today)
@@ -356,7 +357,7 @@ def register_ads_routes(
     ):
         from cmr_leads.instagram.dashboard import build_dashboard
 
-        periodo, since, until = resolve_period(periodo, desde, hasta, date.today())
+        periodo, since, until = resolve_period(periodo, desde, hasta, today_ar())
         campaign_id = int(campana) if campana.isdigit() else None
         nivel = nivel if nivel in LEVELS else "campanas"
         target = (
@@ -388,7 +389,7 @@ def register_ads_routes(
                 for f in build_dashboard(session, ws.id, since, until)["formats"]
             ]
             facts = ads_facts(totals, previous, changes, campaigns, ads, organic, since, until)
-            facts["que_promocionar"] = ideas_facts(ideas_for(session, ws.id, date.today()))
+            facts["que_promocionar"] = ideas_facts(ideas_for(session, ws.id, today_ar()))
             key = f"{periodo}|{since}|{until}|{campaign_id or ''}"
             try:
                 request_advice(session, ws.id, settings, "publicidad", key, facts)
@@ -436,7 +437,7 @@ def register_ads_routes(
     # ---------------- Reportes ----------------
     @app.get("/publicidad/reportes", response_class=HTMLResponse)
     def ads_reports(request: Request):
-        today = date.today()
+        today = today_ar()
         options = []
         month = today.replace(day=1)
         for _ in range(12):
